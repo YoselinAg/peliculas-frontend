@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('registro', 'Crear cuenta', ~{::section})}">
+<section class="container registro">
+    <a class="actor-editor-back" th:href="@{/peliculas}"><span aria-hidden="true">←</span> Volver a películas</a>
+    <div class="actor-editor-card registro-card">
+        <header class="actor-editor-header registro-header">
+            <h1>Crear cuenta</h1>
+            <p>Regístrate en Cineva para publicar tus críticas.</p>
+        </header>
+        <div class="actor-editor-form registro-form" th:if="${registroCorrecto}">
+            <p class="notice actor-editor-wide" role="status">Tu cuenta se ha creado correctamente.</p>
+            <div class="actions actor-editor-actions actor-editor-wide">
+                <a class="button button-primary" th:href="@{/peliculas}">Ir a películas</a>
+            </div>
+        </div>
+        <form class="actor-editor-form registro-form" th:unless="${registroCorrecto}" method="post"
+              th:object="${registroFormulario}" th:action="@{/registro}">
+            <p class="notice notice-error actor-editor-wide" th:if="${error}" th:text="${error}" role="alert"></p>
+
+            <div class="field">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" th:field="*{nombre}" maxlength="150" autocomplete="name" required
+                       th:aria-invalid="${#fields.hasErrors('nombre')}" aria-describedby="nombre-error">
+                <div id="nombre-error"><p class="field-error" th:errors="*{nombre}"></p></div>
+            </div>
+
+            <div class="field">
+                <label for="username">Nombre de usuario</label>
+                <input type="text" th:field="*{username}" minlength="3" maxlength="100" pattern="[A-Za-z0-9_.\-]{3,100}"
+                       autocomplete="username" autocapitalize="none" spellcheck="false" required
+                       th:aria-invalid="${#fields.hasErrors('username')}" aria-describedby="username-ayuda username-error">
+                <small class="muted" id="username-ayuda">Sin espacios. Puedes usar puntos, guiones y guiones bajos.</small>
+                <div id="username-error"><p class="field-error" th:errors="*{username}"></p></div>
+            </div>
+
+            <div class="field actor-editor-wide">
+                <label for="email">Correo electrónico</label>
+                <input type="email" th:field="*{email}" maxlength="254" autocomplete="email" placeholder="nombre@ejemplo.com"
+                       pattern="[^@\s]+@[^@\s]+\.[A-Za-z0-9\-]{2,}" required
+                       th:aria-invalid="${#fields.hasErrors('email')}" aria-describedby="email-error">
+                <div id="email-error"><p class="field-error" th:errors="*{email}"></p></div>
+            </div>
+
+            <div class="field">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" minlength="8" maxlength="72"
+                       autocomplete="new-password" required th:aria-invalid="${#fields.hasErrors('password')}"
+                       aria-describedby="password-ayuda password-error">
+                <small class="muted" id="password-ayuda">Usa al menos 8 caracteres.</small>
+                <div id="password-error"><p class="field-error" th:errors="*{password}"></p></div>
+            </div>
+
+            <div class="field">
+                <label for="confirmarPassword">Repite la contraseña</label>
+                <input type="password" id="confirmarPassword" name="confirmarPassword" minlength="8" maxlength="72"
+                       autocomplete="new-password" required th:aria-invalid="${#fields.hasErrors('confirmarPassword')}"
+                       aria-describedby="confirmar-error">
+                <div id="confirmar-error"><p class="field-error" th:errors="*{confirmarPassword}"></p></div>
+            </div>
+
+            <div class="actions actor-editor-actions actor-editor-wide">
+                <button type="submit" class="button button-primary">Crear cuenta</button>
+                <a class="button button-quiet" th:href="@{/peliculas}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+</html>

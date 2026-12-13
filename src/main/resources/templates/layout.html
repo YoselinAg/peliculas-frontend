@@ -13,11 +13,13 @@
         <span class="brand-mark" aria-hidden="true">CV</span>
         <span>Cineva</span>
     </a>
-    <nav aria-label="Catálogo">
+    <nav aria-label="Navegación principal">
         <a class="nav-item" th:href="@{/peliculas}"
            th:attr="aria-current=${seccion == 'peliculas' ? 'page' : null}">Películas</a>
         <a class="nav-item" th:href="@{/actores}"
            th:attr="aria-current=${seccion == 'actores' ? 'page' : null}">Actores</a>
+        <a class="nav-item" th:href="@{/registro}"
+           th:attr="aria-current=${seccion == 'registro' ? 'page' : null}">Registrarse</a>
     </nav>
     <small class="rail-copyright">© 2026 Yoselin Andrango</small>
 </aside>

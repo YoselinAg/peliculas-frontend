@@ -466,3 +466,27 @@ tbody tr:hover { background: #f7f4fb; }
     .table-wrap th, .table-wrap td:last-child { grid-column: 1 / -1; }
     .table-wrap td { padding-top: 0; overflow-wrap: anywhere; }
 }
+
+.registro { max-width: 62rem; }
+.registro-card {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
+    margin-top: 1.25rem;
+}
+.registro-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: .35rem solid var(--lime);
+    background: radial-gradient(ellipse at bottom left, var(--purple), transparent 82%), var(--night);
+}
+.registro-header h1 { max-width: 8ch; }
+.registro-form { padding: clamp(1.25rem, 3vw, 2.25rem); }
+.registro-form .field small { display: block; margin-top: .35rem; line-height: 1.4; }
+.registro-form .field input[aria-invalid="true"] { border-color: var(--danger); }
+.registro-form .actions { justify-content: flex-start; }
+
+@media (max-width: 58rem) {
+    .registro-card { grid-template-columns: minmax(0, 1fr); }
+    .registro-header h1 { max-width: none; }
+}
