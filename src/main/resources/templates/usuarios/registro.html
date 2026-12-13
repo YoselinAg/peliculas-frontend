@@ -11,7 +11,7 @@
         <div class="actor-editor-form registro-form" th:if="${registroCorrecto}">
             <p class="notice actor-editor-wide" role="status">Tu cuenta se ha creado correctamente.</p>
             <div class="actions actor-editor-actions actor-editor-wide">
-                <a class="button button-primary" th:href="@{/peliculas}">Ir a películas</a>
+                <a class="button button-primary" th:href="@{/iniciar-sesion}">Iniciar sesión</a>
             </div>
         </div>
         <form class="actor-editor-form registro-form" th:unless="${registroCorrecto}" method="post"

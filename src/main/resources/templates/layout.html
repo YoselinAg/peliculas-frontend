@@ -18,12 +18,26 @@
            th:attr="aria-current=${seccion == 'peliculas' ? 'page' : null}">Películas</a>
         <a class="nav-item" th:href="@{/actores}"
            th:attr="aria-current=${seccion == 'actores' ? 'page' : null}">Actores</a>
-        <a class="nav-item" th:href="@{/registro}"
+        <a class="nav-item" th:unless="${usuarioActual}" th:href="@{/registro}"
            th:attr="aria-current=${seccion == 'registro' ? 'page' : null}">Registrarse</a>
+        <a class="nav-item" th:unless="${usuarioActual}" th:href="@{/iniciar-sesion}"
+           th:attr="aria-current=${seccion == 'sesion' ? 'page' : null}">Iniciar sesión</a>
     </nav>
     <small class="rail-copyright">© 2026 Yoselin Andrango</small>
 </aside>
 <main id="contenido" class="main">
+    <header class="container cuenta-cabecera" th:if="${usuarioActual}">
+        <details class="cuenta">
+            <summary>
+                <span class="cuenta-iniciales" aria-hidden="true" th:text="${usuarioActual.iniciales}"></span>
+                <span class="cuenta-nombre" th:text="${usuarioActual.nombre}"></span>
+                <span class="cuenta-flecha" aria-hidden="true"></span>
+            </summary>
+            <form class="cuenta-opciones" method="post" th:action="@{/cerrar-sesion}">
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </details>
+    </header>
     <div class="container" th:replace="${contenido}"></div>
 </main>
 </body>

@@ -490,3 +490,72 @@ tbody tr:hover { background: #f7f4fb; }
     .registro-card { grid-template-columns: minmax(0, 1fr); }
     .registro-header h1 { max-width: none; }
 }
+
+.cuenta-cabecera {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.25rem;
+}
+.cuenta {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+}
+.cuenta summary {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .3rem .85rem .3rem .3rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: var(--paper);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+.cuenta summary::-webkit-details-marker { display: none; }
+.cuenta summary:hover, .cuenta[open] summary { border-color: var(--purple); }
+.cuenta-iniciales {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--night);
+    font-size: .75rem;
+}
+.cuenta-nombre { overflow-wrap: anywhere; }
+.cuenta-flecha {
+    flex: none;
+    width: .45rem;
+    height: .45rem;
+    border: solid var(--purple);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-.1rem) rotate(45deg);
+}
+.cuenta[open] .cuenta-flecha { transform: translateY(.1rem) rotate(225deg); }
+.cuenta-opciones {
+    position: absolute;
+    z-index: 2;
+    inset: calc(100% + .4rem) 0 auto auto;
+    width: max-content;
+    min-width: 100%;
+    padding: .35rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--paper);
+    box-shadow: 0 .5rem 1rem #21172f1a;
+}
+.cuenta-opciones button {
+    width: 100%;
+    padding: .55rem .7rem;
+    border: 0;
+    border-radius: .45rem;
+    background: transparent;
+    color: var(--purple);
+    text-align: left;
+    cursor: pointer;
+}
+.cuenta-opciones button:hover { background: #e9e0f2; }
