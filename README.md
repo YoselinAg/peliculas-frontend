@@ -59,3 +59,8 @@ Para probar los permisos, entra con ambos perfiles y abre `/actores/nuevo` o `/p
 ## Críticas y nota media
 
 Inicia sesión con cualquiera de los dos perfiles y abre una ficha de película. La sección **Críticas** muestra las valoraciones y su nota media. Para publicar, elige una nota del 1 al 10 y escribe un comentario. Cada cuenta puede publicar una crítica por película.
+
+
+## Administración de usuarios y críticas
+
+Con una cuenta administradora aparecen **Usuarios** y **Críticas** en el menú lateral. En **Usuarios** puedes crear cuentas, editar sus datos y desactivarlas. Una cuenta desactivada conserva sus críticas y pierde el acceso. En **Críticas** puedes consultar el listado y eliminar una crítica tras confirmar la operación. La nota media de la ficha se actualiza al recargar.

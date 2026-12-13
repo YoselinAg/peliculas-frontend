@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('admin-criticas', 'Críticas', ~{::section})}">
+<section class="container">
+    <header class="hero">
+        <div>
+            <h1>Críticas</h1>
+            <p>Consulta las valoraciones publicadas en Cineva.</p>
+        </div>
+    </header>
+
+    <p class="notice" th:if="${aviso}" th:text="${aviso}" role="status"></p>
+
+    <p class="notice notice-error admin-aviso" th:if="${catalogoNoDisponible}" role="status">No se pudieron cargar los títulos de las películas.</p>
+
+    <div class="results-heading">
+        <h2>Valoraciones</h2>
+        <span class="count" th:text="${total == 1 ? '1 crítica' : total + ' críticas'}"></span>
+    </div>
+
+    <div class="empty" th:if="${criticas.isEmpty()}">
+        <h3>Aún no hay críticas</h3>
+        <p>Las valoraciones publicadas aparecerán en este listado.</p>
+    </div>
+    <div class="table-wrap" th:unless="${criticas.isEmpty()}">
+        <table aria-label="Críticas publicadas">
+            <thead>
+            <tr>
+                <th scope="col">Crítica</th>
+                <th scope="col">Película</th>
+                <th scope="col">Nota</th>
+                <th scope="col" class="actions-heading">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="critica : ${criticas}">
+                <th scope="row" class="admin-resena">
+                    <div class="admin-identidad">
+                        <span th:text="${critica.username}"></span>
+                        <time class="muted" th:datetime="${critica.fecha}"
+                              th:text="${#temporals.format(critica.fecha, 'dd/MM/yyyy')}"></time>
+                    </div>
+                    <p class="critica-texto" th:text="${critica.valoracion}"></p>
+                </th>
+                <td th:with="titulo=${titulosPeliculas.get(critica.peliculaId)}">
+                    <a class="row-action" th:if="${titulo != null}"
+                       th:href="@{/peliculas/{id}(id=${critica.peliculaId})}" th:aria-label="|Ver ficha de ${titulo}|">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                        <span th:text="${titulo}"></span>
+                    </a>
+                    <span class="muted" th:unless="${titulo != null}">Ficha no disponible</span>
+                </td>
+                <td><span class="count" th:text="|${critica.nota}/10|"></span></td>
+                <td>
+                    <div class="row-actions">
+                        <button class="row-action row-action-delete" type="button" aria-haspopup="dialog"
+                                th:attr="data-dialogo=|eliminar-critica-${critica.id}|,aria-controls=|eliminar-critica-${critica.id}|">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+                            Eliminar
+                        </button>
+                        <dialog class="admin-dialogo" th:id="|eliminar-critica-${critica.id}|"
+                                th:attr="aria-labelledby=|titulo-critica-${critica.id}|,aria-describedby=|aviso-critica-${critica.id}|">
+                            <form method="post" th:action="@{/admin/criticas/{id}/eliminar(id=${critica.id})}">
+                                <input type="hidden" name="pagina" th:value="${pagina}">
+                                <h2 th:id="|titulo-critica-${critica.id}|">¿Eliminar esta crítica?</h2>
+                                <p th:id="|aviso-critica-${critica.id}|">
+                                    Se retirará de la ficha y su nota dejará de contar en la media.
+                                </p>
+                                <div class="actions editor-actions">
+                                    <button class="button button-quiet" type="button" data-cerrar-dialogo autofocus>Cancelar</button>
+                                    <button class="button button-danger" type="submit">Eliminar</button>
+                                </div>
+                            </form>
+                        </dialog>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{admin/paginacion :: nav('/admin/criticas', 'Críticas')}"></nav>
+    <script defer th:src="@{/js/dialogos-admin.js}"></script>
+</section>
+</html>

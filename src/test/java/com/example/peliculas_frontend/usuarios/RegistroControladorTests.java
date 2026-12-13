@@ -164,6 +164,10 @@ class RegistroControladorTests {
                 .andExpect(status().isForbidden());
         mvc.perform(post("/actores").with(csrf()).with(user("persona").roles("USER")))
                 .andExpect(status().isForbidden());
+        mvc.perform(get("/admin/usuarios").with(user("persona").roles("USER")))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/admin/criticas/1/eliminar").with(csrf()).with(user("persona").roles("USER")))
+                .andExpect(status().isForbidden());
     }
 
     @Test

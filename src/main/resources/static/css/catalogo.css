@@ -601,3 +601,32 @@ tbody tr:hover { background: #f7f4fb; }
 }
 .critica-formulario textarea { resize: vertical; }
 .critica-formulario button { justify-self: start; }
+
+.admin-identidad { display: grid; gap: .25rem; overflow-wrap: anywhere; }
+.admin-identidad .muted, .admin-resena .critica-texto { font-weight: normal; }
+.admin-resena .critica-texto { margin-top: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-accion { max-width: 20rem; }
+.admin-accion summary { list-style: none; }
+.admin-accion summary::-webkit-details-marker { display: none; }
+.admin-confirmacion { margin-top: .55rem; padding: .8rem; }
+.admin-confirmacion .editor-actions { margin-top: .65rem; }
+.admin-aviso { margin-top: 1rem; }
+
+.admin-dialogo {
+    width: min(28rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 0 1rem 3rem #21172f40;
+}
+.admin-dialogo::backdrop { background: #21172f88; }
+.admin-dialogo p { margin-top: .65rem; color: var(--muted); line-height: 1.5; }
+.admin-dialogo .editor-actions {
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}

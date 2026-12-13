@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('admin-usuarios', ${usuarioId == null ? 'Nuevo usuario' : 'Editar usuario'}, ~{::section})}">
+<section class="container registro">
+    <a class="actor-editor-back" th:href="@{/admin/usuarios}"><span aria-hidden="true">←</span> Volver a usuarios</a>
+    <div class="actor-editor-card registro-card">
+        <header class="actor-editor-header registro-header">
+            <h1 th:text="${usuarioId == null ? 'Nuevo usuario' : 'Editar usuario'}"></h1>
+            <p th:text="${usuarioId == null ? 'Crea una cuenta para Cineva.' : 'Actualiza los datos de la cuenta.'}"></p>
+        </header>
+        <form class="actor-editor-form registro-form" method="post" th:object="${usuarioFormulario}"
+              th:action="${usuarioId == null} ? @{/admin/usuarios} : @{/admin/usuarios/{id}(id=${usuarioId})}">
+            <p class="notice notice-error actor-editor-wide" th:if="${error}" th:text="${error}" role="alert"></p>
+            <div class="field">
+                <label for="nombre">Nombre completo</label>
+                <input th:field="*{nombre}" maxlength="150" required aria-describedby="admin-nombre-error"
+                       th:aria-invalid="${#fields.hasErrors('nombre')}">
+                <div id="admin-nombre-error"><p class="field-error" th:errors="*{nombre}"></p></div>
+            </div>
+            <div class="field">
+                <label for="username">Nombre de usuario</label>
+                <input th:field="*{username}" minlength="3" maxlength="100" pattern="[A-Za-z0-9_.\-]{3,100}"
+                       autocomplete="off" required aria-describedby="admin-username-error"
+                       th:aria-invalid="${#fields.hasErrors('username')}">
+                <div id="admin-username-error"><p class="field-error" th:errors="*{username}"></p></div>
+            </div>
+            <div class="field actor-editor-wide">
+                <label for="email">Correo electrónico</label>
+                <input type="email" th:field="*{email}" maxlength="254" required aria-describedby="admin-email-error"
+                       th:aria-invalid="${#fields.hasErrors('email')}">
+                <div id="admin-email-error"><p class="field-error" th:errors="*{email}"></p></div>
+            </div>
+            <div class="field">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" autocomplete="new-password"
+                       minlength="8" maxlength="72" th:required="${usuarioId == null}"
+                       aria-describedby="admin-password-ayuda admin-password-error"
+                       th:aria-invalid="${#fields.hasErrors('password')}">
+                <small class="muted" id="admin-password-ayuda"
+                       th:text="${usuarioId == null ? 'Usa al menos 8 caracteres.' : 'Déjala vacía para conservar la contraseña.'}"></small>
+                <div id="admin-password-error"><p class="field-error" th:errors="*{password}"></p></div>
+            </div>
+            <div class="field">
+                <label for="confirmarPassword">Repite la contraseña</label>
+                <input type="password" id="confirmarPassword" name="confirmarPassword" autocomplete="new-password"
+                       minlength="8" maxlength="72" th:required="${usuarioId == null}"
+                       aria-describedby="admin-confirmar-error" th:aria-invalid="${#fields.hasErrors('confirmarPassword')}">
+                <div id="admin-confirmar-error"><p class="field-error" th:errors="*{confirmarPassword}"></p></div>
+            </div>
+            <div class="actions actor-editor-actions actor-editor-wide">
+                <button class="button button-primary" type="submit" th:text="${usuarioId == null ? 'Crear usuario' : 'Guardar cambios'}"></button>
+                <a class="button button-quiet" th:href="@{/admin/usuarios}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+</html>

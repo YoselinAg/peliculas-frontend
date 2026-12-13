@@ -18,6 +18,7 @@ class SesionSeguridad {
         DefaultRedirectStrategy redireccion = new DefaultRedirectStrategy();
 
         return http.authorizeHttpRequests(reglas -> reglas
+                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/actores/nuevo", "/peliculas/nueva",
                                 "/actores/{id}/editar", "/actores/{id}/eliminar",
                                 "/peliculas/{id}/editar", "/peliculas/{id}/eliminar").hasRole("ADMIN")

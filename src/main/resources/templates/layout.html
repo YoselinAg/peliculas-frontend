@@ -18,6 +18,10 @@
            th:attr="aria-current=${seccion == 'peliculas' ? 'page' : null}">Películas</a>
         <a class="nav-item" th:href="@{/actores}"
            th:attr="aria-current=${seccion == 'actores' ? 'page' : null}">Actores</a>
+        <a class="nav-item" th:if="${esAdministrador}" th:href="@{/admin/usuarios}"
+           th:attr="aria-current=${seccion == 'admin-usuarios' ? 'page' : null}">Usuarios</a>
+        <a class="nav-item" th:if="${esAdministrador}" th:href="@{/admin/criticas}"
+           th:attr="aria-current=${seccion == 'admin-criticas' ? 'page' : null}">Críticas</a>
         <a class="nav-item" th:unless="${usuarioActual}" th:href="@{/registro}"
            th:attr="aria-current=${seccion == 'registro' ? 'page' : null}">Registrarse</a>
         <a class="nav-item" th:unless="${usuarioActual}" th:href="@{/iniciar-sesion}"

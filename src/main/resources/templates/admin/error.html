@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('', 'Administración', ~{::section})}">
+<section class="container narrow">
+    <header class="hero"><h1>Administración</h1></header>
+    <p class="notice notice-error" th:text="${mensaje}" role="alert"></p>
+    <div class="actions">
+        <a class="button button-quiet" th:href="@{/admin/usuarios}">Ir a usuarios</a>
+        <a class="button button-quiet" th:href="@{/admin/criticas}">Ir a críticas</a>
+    </div>
+</section>
+</html>
