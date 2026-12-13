@@ -1,5 +1,6 @@
 package com.example.peliculas_frontend.peliculas;
 
+import com.example.peliculas_frontend.CatalogoEscritura;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -13,9 +14,11 @@ class PeliculaCliente {
     private static final String PELICULAS = "/api/peliculas";
     private static final String FICHA = PELICULAS + "/{id}";
     private final RestClient api;
+    private final CatalogoEscritura escritura;
 
-    PeliculaCliente(RestClient api) {
+    PeliculaCliente(RestClient api, CatalogoEscritura escritura) {
         this.api = api;
+        this.escritura = escritura;
     }
 
     List<PeliculaResumen> listar(String titulo, String genero, String actor) {
@@ -34,16 +37,16 @@ class PeliculaCliente {
     }
 
     void crear(PeliculaFormulario datos) {
-        api.post().uri(PELICULAS).contentType(MediaType.APPLICATION_JSON)
-                .body(datos).retrieve().toBodilessEntity();
+        escritura.enviar(api.post().uri(PELICULAS).contentType(MediaType.APPLICATION_JSON)
+                .body(datos));
     }
 
     void actualizar(long id, PeliculaFormulario datos) {
-        api.put().uri(FICHA, id).contentType(MediaType.APPLICATION_JSON)
-                .body(datos).retrieve().toBodilessEntity();
+        escritura.enviar(api.put().uri(FICHA, id).contentType(MediaType.APPLICATION_JSON)
+                .body(datos));
     }
 
     void eliminar(long id) {
-        api.delete().uri(FICHA, id).retrieve().toBodilessEntity();
+        escritura.enviar(api.delete().uri(FICHA, id));
     }
 }

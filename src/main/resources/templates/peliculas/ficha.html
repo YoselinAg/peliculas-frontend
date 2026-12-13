@@ -33,7 +33,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="actions editor-actions">
+            <div class="actions editor-actions" th:if="${esAdministrador}">
                 <a class="row-action" th:href="@{/peliculas/{id}/editar(id=${pelicula.id})}">Editar</a>
                 <a class="row-action row-action-delete" th:href="@{/peliculas/{id}/eliminar(id=${pelicula.id})}">Eliminar</a>
             </div>

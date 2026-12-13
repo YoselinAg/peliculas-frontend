@@ -16,6 +16,7 @@ import org.springframework.web.client.RestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
@@ -103,6 +104,25 @@ class RegistroControladorTests {
                                 {"username":"admin.demo","enabled":true,"roles":["ROLE_ADMIN"]}
                                 """));
 
+        gateway.expect(requestTo("http://gateway.test/api/usuarios/csrf"))
+                .andRespond(withStatus(HttpStatus.OK).contentType(MediaType.APPLICATION_JSON)
+                        .header("Set-Cookie", "XSRF-TOKEN=csrf-cookie; Path=/")
+                        .body("""
+                                {"headerName":"X-XSRF-TOKEN","token":"csrf-cabecera"}
+                                """));
+        gateway.expect(requestTo("http://gateway.test/api/usuarios/sesion/catalogo"))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(header("Cookie", "XSRF-TOKEN=csrf-cookie"))
+                .andExpect(header("X-XSRF-TOKEN", "csrf-cabecera"))
+                .andRespond(withStatus(HttpStatus.OK).contentType(MediaType.APPLICATION_JSON)
+                        .body("""
+                                {"token":"credencial-de-prueba"}
+                                """));
+        gateway.expect(requestTo("http://gateway.test/api/usuarios/sesion/catalogo"))
+                .andExpect(method(HttpMethod.DELETE))
+                .andExpect(header("Authorization", "Bearer credencial-de-prueba"))
+                .andRespond(withStatus(HttpStatus.NO_CONTENT));
+
         MockHttpSession sesion = (MockHttpSession) mvc.perform(post("/iniciar-sesion").with(csrf())
                         .param("username", "admin.demo").param("password", "clave-demo"))
                 .andExpect(redirectedUrl("/peliculas")).andReturn().getRequest().getSession(false);
@@ -134,6 +154,16 @@ class RegistroControladorTests {
                 .andExpect(content().string(containsString(">Iniciar sesión</a>")))
                 .andExpect(content().string(not(containsString("cuenta-cabecera"))));
         gateway.verify();
+    }
+
+    @Test
+    void impideQueUnUsuarioNormalAbraOEnvieFormulariosAdministrativos() throws Exception {
+        mvc.perform(get("/actores/nuevo"))
+                .andExpect(redirectedUrl("/iniciar-sesion"));
+        mvc.perform(get("/peliculas/1/editar").with(user("persona").roles("USER")))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/actores").with(csrf()).with(user("persona").roles("USER")))
+                .andExpect(status().isForbidden());
     }
 
     @Test

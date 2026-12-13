@@ -47,3 +47,10 @@ El frontend usa Java 17, Spring Boot, Spring MVC y Thymeleaf. Los controladores 
 Máster Universitario en Desarrollo Ágil de Software para la Web · Universidad de Alcalá
 
 Frameworks Backend y Microservicios · Curso 2026–2027
+
+
+## Administración del catálogo
+
+Entra con una cuenta `ROLE_ADMIN` de usuarios para crear, editar o eliminar películas y actores. Las cuentas normales y los visitantes pueden consultar el catálogo. Las escrituras pasan por el Gateway y el catálogo verifica una credencial temporal emitida por usuarios. La credencial dura 30 minutos. Si caduca, vuelve a iniciar sesión para editar el catálogo.
+
+Para probar los permisos, entra con ambos perfiles y abre `/actores/nuevo` o `/peliculas/nueva`. El administrador puede abrir y enviar los formularios. Una cuenta normal recibe `403 Forbidden`.

@@ -7,7 +7,7 @@
             <h1>Actores</h1>
             <p>Busca y gestiona las fichas del reparto.</p>
         </div>
-        <a class="button button-accent button-new-actor" th:href="@{/actores/nuevo}"><span aria-hidden="true">+</span> Nuevo actor</a>
+        <a class="button button-accent button-new-actor" th:if="${esAdministrador}" th:href="@{/actores/nuevo}"><span aria-hidden="true">+</span> Nuevo actor</a>
     </header>
 
     <p class="notice" th:if="${aviso}" role="status" th:text="${aviso}"></p>
@@ -50,7 +50,7 @@
                               th:text="${activa ? (direccion == 'asc' ? '↑' : '↓') : '↕'}"></span>
                     </a>
                 </th>
-                <th scope="col" class="actions-heading">Acciones</th>
+                <th scope="col" class="actions-heading" th:if="${esAdministrador}">Acciones</th>
             </tr>
             </thead>
             <tbody>
@@ -63,7 +63,7 @@
                 </th>
                 <td><time th:attr="datetime=${actor.fechaNacimiento}" th:text="${actor.fechaVisible()}"></time></td>
                 <td th:text="${actor.paisNacimiento}"></td>
-                <td>
+                <td th:if="${esAdministrador}">
                     <div class="row-actions">
                         <a class="row-action" th:href="@{/actores/{id}/editar(id=${actor.id})}" th:aria-label="|Editar a ${actor.nombre}|">
                             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4-.8 12-12a1.4 1.4 0 0 0 0-2l-2-2a1.4 1.4 0 0 0-2 0l-12 12L4 20Z"/></svg>
@@ -94,7 +94,7 @@
         <h3 th:text="${filtrado ? 'No hay coincidencias' : 'El directorio está vacío'}"></h3>
         <p th:text="${filtrado ? 'Prueba con otro nombre o país de nacimiento.' : 'Añade la primera ficha de actor al catálogo.'}"></p>
         <a class="button button-quiet" th:if="${filtrado}" th:href="@{/actores}">Ver todos</a>
-        <a class="button button-primary button-new-actor" th:unless="${filtrado}" th:href="@{/actores/nuevo}">Nuevo actor</a>
+        <a class="button button-primary button-new-actor" th:if="${esAdministrador and !filtrado}" th:href="@{/actores/nuevo}">Nuevo actor</a>
     </div>
 </section>
 </html>
