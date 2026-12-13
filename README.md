@@ -12,7 +12,7 @@ Cineva es el panel de administración de un catálogo de películas y actores. E
 
 Necesitas un **JDK 17 o posterior** y el proyecto **Películas Backend** en ejecución. Para preparar MySQL y arrancar el backend, sigue su README. El script de creación de la base de datos está en `database/schema.sql` dentro de ese proyecto.
 
-1. Arranca el backend. Su API usa el puerto `8080` de forma predeterminada. Puedes comprobarla en [localhost:8080/api/actores](http://localhost:8080/api/actores).
+1. Arranca MySQL, Eureka, los backends y el Gateway. Comprueba el acceso al catálogo en [localhost:8082/api/actores](http://localhost:8082/api/actores).
 2. Desde la raíz de este repositorio, arranca el frontend con el Maven Wrapper.
 
    ```bash
@@ -20,14 +20,14 @@ Necesitas un **JDK 17 o posterior** y el proyecto **Películas Backend** en ejec
    ```
 
    En Windows, usa `mvnw.cmd spring-boot:run`.
-3. Abre [Películas](http://localhost:8081/peliculas) o [Actores](http://localhost:8081/actores).
+3. Abre [Películas](http://localhost:8083/peliculas) o [Actores](http://localhost:8083/actores).
 
 ### Configuración
 
 | Variable de entorno | Valor predeterminado | Uso |
 | --- | --- | --- |
-| `FRONTEND_PORT` | `8081` | Puerto de Cineva |
-| `CATALOGO_API_URL` | `http://localhost:8080` | Dirección base del backend, sin el sufijo `/api` |
+| `FRONTEND_PORT` | `8083` | Puerto de Cineva |
+| `CATALOGO_API_URL` | `http://localhost:8082` | Dirección base del Gateway, sin el sufijo `/api` |
 
 Para ejecutar la prueba de arranque del frontend, usa `./mvnw test` o `mvnw.cmd test` en Windows.
 
