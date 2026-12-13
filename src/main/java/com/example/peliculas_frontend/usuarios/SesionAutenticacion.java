@@ -46,13 +46,11 @@ class SesionAutenticacion implements AuthenticationProvider {
         if (cuenta.username() == null || cuenta.roles() == null || cuenta.roles().isEmpty()) {
             throw new AuthenticationServiceException("Respuesta inválida del servicio de usuarios");
         }
-        String token = null;
-        if (cuenta.roles().contains("ROLE_ADMIN")) {
-            try {
-                token = usuarios.emitirAccesoCatalogo(cuenta.username(), password);
-            } catch (RestClientException ex) {
-                throw new AuthenticationServiceException("No se pudo habilitar el acceso administrativo", ex);
-            }
+        String token;
+        try {
+            token = usuarios.emitirAccesoCatalogo(cuenta.username(), password);
+        } catch (RestClientException ex) {
+            throw new AuthenticationServiceException("No se pudo habilitar el acceso a la API", ex);
         }
         return UsernamePasswordAuthenticationToken.authenticated(new CuentaSesion(cuenta.username(), token), null,
                 AuthorityUtils.createAuthorityList(cuenta.roles()));

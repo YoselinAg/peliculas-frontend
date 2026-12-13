@@ -21,6 +21,7 @@ class SesionSeguridad {
                         .requestMatchers(HttpMethod.GET, "/actores/nuevo", "/peliculas/nueva",
                                 "/actores/{id}/editar", "/actores/{id}/eliminar",
                                 "/peliculas/{id}/editar", "/peliculas/{id}/eliminar").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/peliculas/{id}/criticas").authenticated()
                         .requestMatchers(HttpMethod.POST, "/actores", "/actores/**",
                                 "/peliculas", "/peliculas/**").hasRole("ADMIN")
                         .anyRequest().permitAll())

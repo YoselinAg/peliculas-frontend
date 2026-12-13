@@ -1,6 +1,5 @@
 package com.example.peliculas_frontend.usuarios;
 
-import com.example.peliculas_frontend.CatalogoEscritura.AccesoCatalogoVencido;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
@@ -46,7 +45,7 @@ class SesionControlador {
         return request.isUserInRole("ADMIN");
     }
 
-    @ExceptionHandler(AccesoCatalogoVencido.class)
+    @ExceptionHandler(SesionCaducada.class)
     String accesoVencido(HttpServletRequest request, HttpServletResponse response, Authentication autenticacion) {
         new SecurityContextLogoutHandler().logout(request, response, autenticacion);
         return "redirect:/iniciar-sesion?caducada";

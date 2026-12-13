@@ -54,3 +54,8 @@ Frameworks Backend y Microservicios · Curso 2026–2027
 Entra con una cuenta `ROLE_ADMIN` de usuarios para crear, editar o eliminar películas y actores. Las cuentas normales y los visitantes pueden consultar el catálogo. Las escrituras pasan por el Gateway y el catálogo verifica una credencial temporal emitida por usuarios. La credencial dura 30 minutos. Si caduca, vuelve a iniciar sesión para editar el catálogo.
 
 Para probar los permisos, entra con ambos perfiles y abre `/actores/nuevo` o `/peliculas/nueva`. El administrador puede abrir y enviar los formularios. Una cuenta normal recibe `403 Forbidden`.
+
+
+## Críticas y nota media
+
+Inicia sesión con cualquiera de los dos perfiles y abre una ficha de película. La sección **Críticas** muestra las valoraciones y su nota media. Para publicar, elige una nota del 1 al 10 y escribe un comentario. Cada cuenta puede publicar una crítica por película.

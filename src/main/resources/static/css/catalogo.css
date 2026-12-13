@@ -559,3 +559,45 @@ tbody tr:hover { background: #f7f4fb; }
     cursor: pointer;
 }
 .cuenta-opciones button:hover { background: #e9e0f2; }
+
+.critica-panel { margin-top: 1.5rem; }
+.critica-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: 1.15rem clamp(1rem, 4vw, 2rem);
+    background: var(--night);
+    color: var(--paper);
+}
+.critica-cabecera h2, .critica-contenido p, .critica-formulario h3 { margin: 0; }
+.critica-media { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.critica-media strong, .critica-nota {
+    padding: .3rem .6rem;
+    border-radius: .5rem;
+    background: var(--lime);
+    color: var(--night);
+}
+.critica-contenido, .critica-mensaje {
+    padding: clamp(1rem, 4vw, 2rem);
+    margin: 0;
+}
+.critica-contenido { display: grid; gap: 1.1rem; }
+.critica-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.critica-lista li { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .75rem; }
+.critica-meta { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
+.critica-meta time { color: var(--muted); font-size: .9rem; }
+.critica-meta .critica-nota { margin-left: auto; font-weight: 700; }
+.critica-lista p.critica-texto { margin-top: .55rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.critica-formulario { display: grid; gap: .85rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.critica-formulario select, .critica-formulario textarea {
+    width: 100%;
+    padding: .65rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    color: var(--ink);
+    background: #faf7fd;
+}
+.critica-formulario textarea { resize: vertical; }
+.critica-formulario button { justify-self: start; }
