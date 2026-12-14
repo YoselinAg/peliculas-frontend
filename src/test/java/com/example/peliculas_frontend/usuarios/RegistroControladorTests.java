@@ -158,6 +158,13 @@ class RegistroControladorTests {
 
     @Test
     void impideQueUnUsuarioNormalAbraOEnvieFormulariosAdministrativos() throws Exception {
+        mvc.perform(get("/actores"))
+                .andExpect(redirectedUrl("/iniciar-sesion"));
+        mvc.perform(get("/actores").with(user("persona").roles("USER")))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/registro").with(user("persona").roles("USER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("href=\"/actores\""))));
         mvc.perform(get("/actores/nuevo"))
                 .andExpect(redirectedUrl("/iniciar-sesion"));
         mvc.perform(get("/peliculas/1/editar").with(user("persona").roles("USER")))

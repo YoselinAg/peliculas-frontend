@@ -18,13 +18,11 @@ class SesionSeguridad {
         DefaultRedirectStrategy redireccion = new DefaultRedirectStrategy();
 
         return http.authorizeHttpRequests(reglas -> reglas
-                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/actores/nuevo", "/peliculas/nueva",
-                                "/actores/{id}/editar", "/actores/{id}/eliminar",
+                        .requestMatchers("/admin", "/admin/**", "/actores", "/actores/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/peliculas/nueva",
                                 "/peliculas/{id}/editar", "/peliculas/{id}/eliminar").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/peliculas/{id}/criticas").authenticated()
-                        .requestMatchers(HttpMethod.POST, "/actores", "/actores/**",
-                                "/peliculas", "/peliculas/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/peliculas", "/peliculas/**").hasRole("ADMIN")
                         .anyRequest().permitAll())
                 .formLogin(sesion -> sesion.loginPage("/iniciar-sesion")
                         .defaultSuccessUrl("/peliculas", true)

@@ -20,7 +20,7 @@ Necesitas un **JDK 17 o posterior** y el proyecto **Películas Backend** en ejec
    ```
 
    En Windows, usa `mvnw.cmd spring-boot:run`.
-3. Abre [Películas](http://localhost:8083/peliculas) o [Actores](http://localhost:8083/actores).
+3. Abre [Películas](http://localhost:8083/peliculas). Con una cuenta administradora puedes abrir también [Actores](http://localhost:8083/actores).
 
 ### Configuración
 
@@ -51,14 +51,14 @@ Frameworks Backend y Microservicios · Curso 2026–2027
 
 ## Administración del catálogo
 
-Entra con una cuenta `ROLE_ADMIN` de usuarios para crear, editar o eliminar películas y actores. Las cuentas normales y los visitantes pueden consultar el catálogo. Las escrituras pasan por el Gateway y el catálogo verifica una credencial temporal emitida por usuarios. La credencial dura 30 minutos. Si caduca, vuelve a iniciar sesión para editar el catálogo.
+Entra con una cuenta `ROLE_ADMIN` de usuarios para crear, editar o eliminar películas y actores. Las cuentas normales y los visitantes pueden consultar las películas, buscar por actor y ver el reparto de cada ficha. Las escrituras pasan por el Gateway y el catálogo verifica una credencial temporal emitida por usuarios. La credencial dura 30 minutos. Si caduca, vuelve a iniciar sesión para editar el catálogo.
 
 Para probar los permisos, entra con ambos perfiles y abre `/actores/nuevo` o `/peliculas/nueva`. El administrador puede abrir y enviar los formularios. Una cuenta normal recibe `403 Forbidden`.
 
 
 ## Críticas y nota media
 
-Inicia sesión con cualquiera de los dos perfiles y abre una ficha de película. La sección **Críticas** muestra las valoraciones y su nota media. Para publicar, elige una nota del 1 al 10 y escribe un comentario. Cada cuenta puede publicar una crítica por película.
+La sección **Críticas** de cada ficha muestra las valoraciones y su nota media. Para publicar, inicia sesión, elige una nota del 1 al 10 y escribe un comentario. Cada cuenta puede publicar una crítica por película.
 
 
 ## Administración de usuarios y críticas

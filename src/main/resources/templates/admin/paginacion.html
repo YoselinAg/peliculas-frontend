@@ -3,8 +3,8 @@
     <span class="count" th:text="|Página ${pagina} de ${paginas}|"></span>
     <div class="actions">
         <a class="button button-quiet" th:if="${pagina > 1}"
-           th:href="@{${ruta}(pagina=${pagina - 1})}">Anterior</a>
+           th:href="@{${ruta}(pagina=${pagina - 1},q=${#strings.isEmpty(q) ? null : q})}">Anterior</a>
         <a class="button button-quiet" th:if="${pagina < paginas}"
-           th:href="@{${ruta}(pagina=${pagina + 1})}">Siguiente</a>
+           th:href="@{${ruta}(pagina=${pagina + 1},q=${#strings.isEmpty(q) ? null : q})}">Siguiente</a>
     </div>
 </nav>

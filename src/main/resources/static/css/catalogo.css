@@ -485,6 +485,8 @@ tbody tr:hover { background: #f7f4fb; }
 .registro-form .field small { display: block; margin-top: .35rem; line-height: 1.4; }
 .registro-form .field input[aria-invalid="true"] { border-color: var(--danger); }
 .registro-form .actions { justify-content: flex-start; }
+.registro-enlace { color: var(--muted); line-height: 1.5; }
+.registro-enlace a { font-weight: 700; text-underline-offset: .15em; }
 
 @media (max-width: 58rem) {
     .registro-card { grid-template-columns: minmax(0, 1fr); }
@@ -629,4 +631,24 @@ tbody tr:hover { background: #f7f4fb; }
     margin-top: 1.25rem;
     padding-top: 1rem;
     border-top: 1px solid var(--line);
+}
+
+.movie-rating { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.movie-rating strong {
+    padding: .3rem .6rem;
+    border-radius: .5rem;
+    background: var(--lime);
+    color: var(--night);
+}
+.movie-reparto {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .9rem;
+}
+
+.admin-filtros { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 34rem) {
+    .admin-filtros { grid-template-columns: minmax(0, 1fr); }
 }

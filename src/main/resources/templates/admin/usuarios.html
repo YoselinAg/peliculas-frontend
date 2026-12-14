@@ -15,14 +15,25 @@
     <p class="notice" th:if="${aviso}" th:text="${aviso}" role="status"></p>
     <p class="notice notice-error admin-aviso" th:if="${error}" th:text="${error}" role="alert"></p>
 
+    <form class="filters admin-filtros" th:action="@{/admin/usuarios}" method="get" aria-label="Buscar usuarios">
+        <div class="field">
+            <label for="q">Nombre o correo</label>
+            <input id="q" name="q" type="search" maxlength="254" th:value="${q}" placeholder="Ej. Ana Pérez o ana@ejemplo.com">
+        </div>
+        <div class="actions">
+            <button type="submit" class="button button-primary">Buscar</button>
+            <a class="button button-quiet" th:unless="${#strings.isEmpty(q)}" th:href="@{/admin/usuarios}">Limpiar</a>
+        </div>
+    </form>
+
     <div class="results-heading">
         <h2>Cuentas</h2>
         <span class="count" th:text="${total == 1 ? '1 usuario' : total + ' usuarios'}"></span>
     </div>
 
     <div class="empty" th:if="${usuarios.isEmpty()}">
-        <h3>Aún no hay usuarios</h3>
-        <p>Las cuentas nuevas aparecerán en este listado.</p>
+        <h3 th:text="${#strings.isEmpty(q) ? 'Aún no hay usuarios' : 'No hay usuarios que coincidan'}"></h3>
+        <p th:if="${#strings.isEmpty(q)}">Las cuentas nuevas aparecerán en este listado.</p>
     </div>
     <div class="table-wrap" th:unless="${usuarios.isEmpty()}">
         <table aria-label="Cuentas de Cineva">
@@ -59,6 +70,7 @@
                             <form class="panel editor admin-confirmacion" method="post"
                                   th:action="@{/admin/usuarios/{id}/desactivar(id=${usuario.id})}">
                                 <input type="hidden" name="pagina" th:value="${pagina}">
+                                <input type="hidden" name="q" th:value="${q}">
                                 <p>La cuenta perderá acceso y conservará sus críticas.</p>
                                 <div class="actions editor-actions">
                                     <button class="button button-danger" type="submit">Confirmar desactivación</button>

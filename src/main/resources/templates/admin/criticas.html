@@ -13,14 +13,25 @@
 
     <p class="notice notice-error admin-aviso" th:if="${catalogoNoDisponible}" role="status">No se pudieron cargar los títulos de las películas.</p>
 
+    <form class="filters admin-filtros" th:action="@{/admin/criticas}" method="get" aria-label="Buscar críticas">
+        <div class="field">
+            <label for="q">Nombre de usuario</label>
+            <input id="q" name="q" type="search" maxlength="254" th:value="${q}" placeholder="Ej. usuario.demo">
+        </div>
+        <div class="actions">
+            <button type="submit" class="button button-primary">Buscar</button>
+            <a class="button button-quiet" th:unless="${#strings.isEmpty(q)}" th:href="@{/admin/criticas}">Limpiar</a>
+        </div>
+    </form>
+
     <div class="results-heading">
         <h2>Valoraciones</h2>
         <span class="count" th:text="${total == 1 ? '1 crítica' : total + ' críticas'}"></span>
     </div>
 
     <div class="empty" th:if="${criticas.isEmpty()}">
-        <h3>Aún no hay críticas</h3>
-        <p>Las valoraciones publicadas aparecerán en este listado.</p>
+        <h3 th:text="${#strings.isEmpty(q) ? 'Aún no hay críticas' : 'No hay críticas de usuarios que coincidan'}"></h3>
+        <p th:if="${#strings.isEmpty(q)}">Las valoraciones publicadas aparecerán en este listado.</p>
     </div>
     <div class="table-wrap" th:unless="${criticas.isEmpty()}">
         <table aria-label="Críticas publicadas">
@@ -62,6 +73,7 @@
                                 th:attr="aria-labelledby=|titulo-critica-${critica.id}|,aria-describedby=|aviso-critica-${critica.id}|">
                             <form method="post" th:action="@{/admin/criticas/{id}/eliminar(id=${critica.id})}">
                                 <input type="hidden" name="pagina" th:value="${pagina}">
+                                <input type="hidden" name="q" th:value="${q}">
                                 <h2 th:id="|titulo-critica-${critica.id}|">¿Eliminar esta crítica?</h2>
                                 <p th:id="|aviso-critica-${critica.id}|">
                                     Se retirará de la ficha y su nota dejará de contar en la media.

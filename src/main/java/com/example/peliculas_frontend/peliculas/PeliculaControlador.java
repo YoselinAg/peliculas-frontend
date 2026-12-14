@@ -21,6 +21,7 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 class PeliculaControlador {
@@ -40,6 +41,11 @@ class PeliculaControlador {
         this.cliente = cliente;
         this.actores = actores;
         this.criticas = criticas;
+    }
+
+    @GetMapping("/")
+    String inicio() {
+        return LISTADO;
     }
 
     @GetMapping("/peliculas")
@@ -62,7 +68,17 @@ class PeliculaControlador {
         model.addAttribute("genero", genero);
         model.addAttribute("actor", actor);
         model.addAttribute("filtrado", !titulo.isEmpty() || !genero.isEmpty() || !actor.isEmpty());
-        model.addAttribute("peliculas", peliculas.subList(desde, hasta));
+        var peliculasPagina = peliculas.subList(desde, hasta);
+        model.addAttribute("peliculas", peliculasPagina);
+        Map<Long, CriticaCliente.NotaMedia> notas = Map.of();
+        if (!peliculasPagina.isEmpty()) {
+            try {
+                notas = criticas.medias(peliculasPagina.stream().map(PeliculaResumen::id).toList());
+            } catch (RestClientException ex) {
+                model.addAttribute("notasNoDisponibles", true);
+            }
+        }
+        model.addAttribute("notasMedias", notas);
         model.addAttribute("totalPeliculas", total);
         model.addAttribute("pagina", actual);
         model.addAttribute("paginas", paginas);
@@ -100,17 +116,15 @@ class PeliculaControlador {
 
     private String cargarFicha(long id, CuentaSesion cuenta, Model model) {
         model.addAttribute("pelicula", cliente.consultar(id));
-        if (cuenta != null) {
-            try {
-                var lista = criticas.listar(id, cuenta);
-                var media = criticas.notaMedia(id, cuenta);
-                model.addAttribute("criticas", lista);
-                model.addAttribute("notaMedia", media);
-                model.addAttribute("yaPublicada", lista.stream()
-                        .anyMatch(critica -> cuenta.getName().equals(critica.username())));
-            } catch (RestClientException ex) {
-                model.addAttribute("criticasNoDisponibles", true);
-            }
+        try {
+            var lista = criticas.listar(id);
+            var media = criticas.notaMedia(id);
+            model.addAttribute("criticas", lista);
+            model.addAttribute("notaMedia", media);
+            model.addAttribute("yaPublicada", cuenta != null && lista.stream()
+                    .anyMatch(critica -> cuenta.getName().equals(critica.username())));
+        } catch (RestClientException ex) {
+            model.addAttribute("criticasNoDisponibles", true);
         }
         return "peliculas/ficha";
     }

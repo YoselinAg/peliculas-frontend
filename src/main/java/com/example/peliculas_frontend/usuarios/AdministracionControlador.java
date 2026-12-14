@@ -13,13 +13,17 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/admin")
 class AdministracionControlador {
+    private static final Pattern TILDES = Pattern.compile("\\p{M}+");
     private static final int FILAS_POR_PAGINA = 10;
     private static final String LISTADO_USUARIOS = "redirect:/admin/usuarios";
     private static final String FORMULARIO_USUARIO = "admin/usuario-formulario";
@@ -31,8 +35,16 @@ class AdministracionControlador {
 
     @GetMapping("/usuarios")
     String usuarios(@AuthenticationPrincipal CuentaSesion cuenta,
+                    @RequestParam(name = "q", defaultValue = "") String busqueda,
                     @RequestParam(defaultValue = "1") int pagina, Model modelo) {
-        modelo.addAttribute("usuarios", paginar(api.usuarios(cuenta), pagina, modelo));
+        String filtro = busqueda.strip();
+        String consulta = normalizar(filtro);
+        var usuarios = api.usuarios(cuenta).stream()
+                .filter(usuario -> normalizar(usuario.nombre()).contains(consulta)
+                        || normalizar(usuario.email()).contains(consulta))
+                .toList();
+        modelo.addAttribute("q", filtro);
+        modelo.addAttribute("usuarios", paginar(usuarios, pagina, modelo));
         return "admin/usuarios";
     }
 
@@ -107,7 +119,8 @@ class AdministracionControlador {
 
     @PostMapping("/usuarios/{id}/desactivar")
     String desactivar(@PathVariable long id, @AuthenticationPrincipal CuentaSesion cuenta,
-                      @RequestParam(defaultValue = "1") int pagina, RedirectAttributes redirect) {
+                      @RequestParam(defaultValue = "1") int pagina,
+                      @RequestParam(name = "q", defaultValue = "") String busqueda, RedirectAttributes redirect) {
         try {
             api.desactivar(id, cuenta);
             redirect.addFlashAttribute("aviso", "Usuario desactivado.");
@@ -115,13 +128,23 @@ class AdministracionControlador {
             redirect.addFlashAttribute("error", "No puedes desactivar tu propia cuenta.");
         }
         redirect.addAttribute("pagina", pagina);
+        if (!busqueda.isBlank()) {
+            redirect.addAttribute("q", busqueda.strip());
+        }
         return LISTADO_USUARIOS;
     }
 
     @GetMapping("/criticas")
     String criticas(@AuthenticationPrincipal CuentaSesion cuenta,
+                    @RequestParam(name = "q", defaultValue = "") String busqueda,
                     @RequestParam(defaultValue = "1") int pagina, Model modelo) {
-        var criticas = paginar(api.criticas(cuenta), pagina, modelo);
+        String filtro = busqueda.strip();
+        String consulta = normalizar(filtro);
+        var coincidencias = api.criticas(cuenta).stream()
+                .filter(critica -> normalizar(critica.username()).contains(consulta))
+                .toList();
+        var criticas = paginar(coincidencias, pagina, modelo);
+        modelo.addAttribute("q", filtro);
         modelo.addAttribute("criticas", criticas);
         Map<Long, String> titulos = Map.of();
         if (!criticas.isEmpty()) {
@@ -134,6 +157,11 @@ class AdministracionControlador {
         }
         modelo.addAttribute("titulosPeliculas", titulos);
         return "admin/criticas";
+    }
+
+    private String normalizar(String texto) {
+        return TILDES.matcher(Normalizer.normalize(texto.toLowerCase(Locale.ROOT), Normalizer.Form.NFD))
+                .replaceAll("");
     }
 
     private <T> List<T> paginar(List<T> filas, int solicitada, Model modelo) {
@@ -150,10 +178,14 @@ class AdministracionControlador {
 
     @PostMapping("/criticas/{id}/eliminar")
     String eliminarCritica(@PathVariable long id, @AuthenticationPrincipal CuentaSesion cuenta,
-                           @RequestParam(defaultValue = "1") int pagina, RedirectAttributes redirect) {
+                           @RequestParam(defaultValue = "1") int pagina,
+                      @RequestParam(name = "q", defaultValue = "") String busqueda, RedirectAttributes redirect) {
         api.eliminarCritica(id, cuenta);
         redirect.addFlashAttribute("aviso", "Crítica eliminada.");
         redirect.addAttribute("pagina", pagina);
+        if (!busqueda.isBlank()) {
+            redirect.addAttribute("q", busqueda.strip());
+        }
         return "redirect:/admin/criticas";
     }
 

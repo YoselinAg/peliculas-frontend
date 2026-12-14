@@ -49,10 +49,7 @@
             </div>
         </header>
 
-        <p th:unless="${usuarioActual}" class="critica-mensaje">
-            <a th:href="@{/iniciar-sesion}">Inicia sesión</a> para consultar las críticas, ver la nota media y publicar la tuya.
-        </p>
-        <div th:if="${usuarioActual}" class="critica-contenido">
+        <div class="critica-contenido">
             <p class="notice" th:if="${avisoCritica}" th:text="${avisoCritica}" role="status"></p>
             <p class="notice notice-error" th:if="${errorCritica}" th:text="${errorCritica}" role="alert"></p>
             <p class="muted" th:if="${criticasNoDisponibles}">Las críticas no están disponibles en este momento.</p>
@@ -69,8 +66,11 @@
                 </li>
             </ul>
 
+            <p class="muted" th:unless="${usuarioActual}">
+                <a th:href="@{/iniciar-sesion}">Inicia sesión</a> para publicar tu crítica.
+            </p>
             <p class="muted" th:if="${yaPublicada == true and errorCritica == null}">Ya publicaste tu crítica para esta película.</p>
-            <form class="critica-formulario" method="post" th:if="${criticas != null and yaPublicada == false}"
+            <form class="critica-formulario" method="post" th:if="${usuarioActual != null and criticas != null and yaPublicada == false}"
                   th:action="@{/peliculas/{id}/criticas(id=${pelicula.id})}" th:object="${criticaFormulario}">
                 <h3>Escribe tu crítica</h3>
                 <div class="field">
