@@ -1,5 +1,6 @@
 package com.example.peliculas_frontend.actores;
 
+import com.example.peliculas_frontend.CatalogoEscritura;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -14,9 +15,11 @@ public class ActorCliente {
     private static final String FICHA = ACTORES + "/{id}";
 
     private final RestClient api;
+    private final CatalogoEscritura escritura;
 
-    ActorCliente(RestClient api) {
+    ActorCliente(RestClient api, CatalogoEscritura escritura) {
         this.api = api;
+        this.escritura = escritura;
     }
 
     public List<ActorFicha> listar(String nombre, String paisNacimiento) {
@@ -34,16 +37,16 @@ public class ActorCliente {
     }
 
     void crear(ActorFormulario datos) {
-        api.post().uri(ACTORES).contentType(MediaType.APPLICATION_JSON)
-                .body(datos).retrieve().toBodilessEntity();
+        escritura.enviar(api.post().uri(ACTORES).contentType(MediaType.APPLICATION_JSON)
+                .body(datos));
     }
 
     void actualizar(long id, ActorFormulario datos) {
-        api.put().uri(FICHA, id).contentType(MediaType.APPLICATION_JSON)
-                .body(datos).retrieve().toBodilessEntity();
+        escritura.enviar(api.put().uri(FICHA, id).contentType(MediaType.APPLICATION_JSON)
+                .body(datos));
     }
 
     void eliminar(long id) {
-        api.delete().uri(FICHA, id).retrieve().toBodilessEntity();
+        escritura.enviar(api.delete().uri(FICHA, id));
     }
 }

@@ -33,11 +33,63 @@
                     </li>
                 </ul>
             </div>
-            <div class="actions editor-actions">
+            <div class="actions editor-actions" th:if="${esAdministrador}">
                 <a class="row-action" th:href="@{/peliculas/{id}/editar(id=${pelicula.id})}">Editar</a>
                 <a class="row-action row-action-delete" th:href="@{/peliculas/{id}/eliminar(id=${pelicula.id})}">Eliminar</a>
             </div>
         </div>
     </article>
+
+    <section class="actor-editor-card critica-panel" id="criticas" aria-labelledby="criticas-titulo">
+        <header class="critica-cabecera">
+            <h2 id="criticas-titulo">Críticas</h2>
+            <div class="critica-media" th:if="${notaMedia != null and notaMedia.numeroCriticas > 0}">
+                <strong th:text="|${#numbers.formatDecimal(notaMedia.media, 1, 1)}/10|"></strong>
+                <span th:text="|${notaMedia.numeroCriticas} ${notaMedia.numeroCriticas == 1 ? 'crítica' : 'críticas'}|"></span>
+            </div>
+        </header>
+
+        <div class="critica-contenido">
+            <p class="notice" th:if="${avisoCritica}" th:text="${avisoCritica}" role="status"></p>
+            <p class="notice notice-error" th:if="${errorCritica}" th:text="${errorCritica}" role="alert"></p>
+            <p class="muted" th:if="${criticasNoDisponibles}">Las críticas no están disponibles en este momento.</p>
+            <p class="muted" th:if="${criticas != null and criticas.isEmpty()}">Aún no hay críticas.</p>
+
+            <ul class="critica-lista" th:if="${criticas != null and !criticas.isEmpty()}">
+                <li th:each="critica : ${criticas}">
+                    <div class="critica-meta">
+                        <strong th:text="${critica.username}"></strong>
+                        <time th:datetime="${critica.fecha}" th:text="${#temporals.format(critica.fecha, 'dd/MM/yyyy')}"></time>
+                        <span class="critica-nota" th:text="|${critica.nota}/10|"></span>
+                    </div>
+                    <p class="critica-texto" th:text="${critica.valoracion}"></p>
+                </li>
+            </ul>
+
+            <p class="muted" th:unless="${usuarioActual}">
+                <a th:href="@{/iniciar-sesion}">Inicia sesión</a> para publicar tu crítica.
+            </p>
+            <p class="muted" th:if="${yaPublicada == true and errorCritica == null}">Ya publicaste tu crítica para esta película.</p>
+            <form class="critica-formulario" method="post" th:if="${usuarioActual != null and criticas != null and yaPublicada == false}"
+                  th:action="@{/peliculas/{id}/criticas(id=${pelicula.id})}" th:object="${criticaFormulario}">
+                <h3>Escribe tu crítica</h3>
+                <div class="field">
+                    <label for="nota">Nota</label>
+                    <select th:field="*{nota}" required aria-describedby="critica-nota-error">
+                        <option value="">Selecciona una nota</option>
+                        <option th:each="n : ${#numbers.sequence(1, 10)}" th:value="${n}" th:text="|${n}/10|"></option>
+                    </select>
+                    <div id="critica-nota-error"><p class="field-error" th:errors="*{nota}"></p></div>
+                </div>
+                <div class="field">
+                    <label for="valoracion">Comentario</label>
+                    <textarea th:field="*{valoracion}" rows="5" maxlength="10000" required
+                              aria-describedby="critica-texto-error"></textarea>
+                    <div id="critica-texto-error"><p class="field-error" th:errors="*{valoracion}"></p></div>
+                </div>
+                <button class="button button-primary" type="submit">Publicar crítica</button>
+            </form>
+        </div>
+    </section>
 </section>
 </html>

@@ -34,11 +34,6 @@ class ActorControlador {
         return Paises.NOMBRES;
     }
 
-    @GetMapping("/")
-    String inicio() {
-        return LISTADO;
-    }
-
     @GetMapping("/actores")
     String listar(@RequestParam(name = "nombre", defaultValue = "") String nombre,
                   @RequestParam(name = "paisNacimiento", defaultValue = "") String paisNacimiento,

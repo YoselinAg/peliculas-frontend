@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('admin-usuarios', 'Usuarios', ~{::section})}">
+<section class="container">
+    <header class="hero">
+        <div>
+            <h1>Usuarios</h1>
+            <p>Consulta, edita y desactiva cuentas de Cineva.</p>
+        </div>
+        <a class="button button-accent button-new-actor" th:href="@{/admin/usuarios/nuevo}">
+            <span aria-hidden="true">+</span> Nuevo usuario
+        </a>
+    </header>
+
+    <p class="notice" th:if="${aviso}" th:text="${aviso}" role="status"></p>
+    <p class="notice notice-error admin-aviso" th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <form class="filters admin-filtros" th:action="@{/admin/usuarios}" method="get" aria-label="Buscar usuarios">
+        <div class="field">
+            <label for="q">Nombre o correo</label>
+            <input id="q" name="q" type="search" maxlength="254" th:value="${q}" placeholder="Ej. Ana Pérez o ana@ejemplo.com">
+        </div>
+        <div class="actions">
+            <button type="submit" class="button button-primary">Buscar</button>
+            <a class="button button-quiet" th:unless="${#strings.isEmpty(q)}" th:href="@{/admin/usuarios}">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="results-heading">
+        <h2>Cuentas</h2>
+        <span class="count" th:text="${total == 1 ? '1 usuario' : total + ' usuarios'}"></span>
+    </div>
+
+    <div class="empty" th:if="${usuarios.isEmpty()}">
+        <h3 th:text="${#strings.isEmpty(q) ? 'Aún no hay usuarios' : 'No hay usuarios que coincidan'}"></h3>
+        <p th:if="${#strings.isEmpty(q)}">Las cuentas nuevas aparecerán en este listado.</p>
+    </div>
+    <div class="table-wrap" th:unless="${usuarios.isEmpty()}">
+        <table aria-label="Cuentas de Cineva">
+            <thead>
+            <tr>
+                <th scope="col">Usuario</th>
+                <th scope="col">Rol</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="actions-heading">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <th scope="row">
+                    <div class="admin-identidad">
+                        <span th:text="${usuario.nombre}"></span>
+                        <small class="muted" th:text="${usuario.username}"></small>
+                        <small class="muted" th:text="${usuario.email}"></small>
+                    </div>
+                </th>
+                <td th:text="${usuario.roles.contains('ROLE_ADMIN') ? 'Administrador' : 'Usuario'}"></td>
+                <td><span class="count" th:text="${usuario.enabled ? 'Activo' : 'Desactivado'}"></span></td>
+                <td>
+                    <div class="row-actions">
+                        <a class="row-action" th:href="@{/admin/usuarios/{id}/editar(id=${usuario.id})}">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4-.8 12-12a1.4 1.4 0 0 0 0-2l-2-2a1.4 1.4 0 0 0-2 0l-12 12L4 20Z"/></svg>
+                            Editar
+                        </a>
+                        <details class="admin-accion" th:if="${usuario.enabled and usuario.username != usuarioActual.nombre}">
+                            <summary class="row-action row-action-delete">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3"/><path d="M4 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-8h5"/></svg>
+                                Desactivar
+                            </summary>
+                            <form class="panel editor admin-confirmacion" method="post"
+                                  th:action="@{/admin/usuarios/{id}/desactivar(id=${usuario.id})}">
+                                <input type="hidden" name="pagina" th:value="${pagina}">
+                                <input type="hidden" name="q" th:value="${q}">
+                                <p>La cuenta perderá acceso y conservará sus críticas.</p>
+                                <div class="actions editor-actions">
+                                    <button class="button button-danger" type="submit">Confirmar desactivación</button>
+                                </div>
+                            </form>
+                        </details>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{admin/paginacion :: nav('/admin/usuarios', 'Usuarios')}"></nav>
+</section>
+</html>

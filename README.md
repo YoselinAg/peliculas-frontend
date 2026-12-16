@@ -12,7 +12,7 @@ Cineva es el panel de administración de un catálogo de películas y actores. E
 
 Necesitas un **JDK 17 o posterior** y el proyecto **Películas Backend** en ejecución. Para preparar MySQL y arrancar el backend, sigue su README. El script de creación de la base de datos está en `database/schema.sql` dentro de ese proyecto.
 
-1. Arranca el backend. Su API usa el puerto `8080` de forma predeterminada. Puedes comprobarla en [localhost:8080/api/actores](http://localhost:8080/api/actores).
+1. Arranca MySQL, Eureka, los backends y el Gateway. Comprueba el acceso al catálogo en [localhost:8082/api/actores](http://localhost:8082/api/actores).
 2. Desde la raíz de este repositorio, arranca el frontend con el Maven Wrapper.
 
    ```bash
@@ -20,14 +20,14 @@ Necesitas un **JDK 17 o posterior** y el proyecto **Películas Backend** en ejec
    ```
 
    En Windows, usa `mvnw.cmd spring-boot:run`.
-3. Abre [Películas](http://localhost:8081/peliculas) o [Actores](http://localhost:8081/actores).
+3. Abre [Películas](http://localhost:8083/peliculas). Con una cuenta administradora puedes abrir también [Actores](http://localhost:8083/actores).
 
 ### Configuración
 
 | Variable de entorno | Valor predeterminado | Uso |
 | --- | --- | --- |
-| `FRONTEND_PORT` | `8081` | Puerto de Cineva |
-| `CATALOGO_API_URL` | `http://localhost:8080` | Dirección base del backend, sin el sufijo `/api` |
+| `FRONTEND_PORT` | `8083` | Puerto de Cineva |
+| `CATALOGO_API_URL` | `http://localhost:8082` | Dirección base del Gateway, sin el sufijo `/api` |
 
 Para ejecutar la prueba de arranque del frontend, usa `./mvnw test` o `mvnw.cmd test` en Windows.
 
@@ -47,3 +47,20 @@ El frontend usa Java 17, Spring Boot, Spring MVC y Thymeleaf. Los controladores 
 Máster Universitario en Desarrollo Ágil de Software para la Web · Universidad de Alcalá
 
 Frameworks Backend y Microservicios · Curso 2026–2027
+
+
+## Administración del catálogo
+
+Entra con una cuenta `ROLE_ADMIN` de usuarios para crear, editar o eliminar películas y actores. Las cuentas normales y los visitantes pueden consultar las películas, buscar por actor y ver el reparto de cada ficha. Las escrituras pasan por el Gateway y el catálogo verifica una credencial temporal emitida por usuarios. La credencial dura 30 minutos. Si caduca, vuelve a iniciar sesión para editar el catálogo.
+
+Para probar los permisos, entra con ambos perfiles y abre `/actores/nuevo` o `/peliculas/nueva`. El administrador puede abrir y enviar los formularios. Una cuenta normal recibe `403 Forbidden`.
+
+
+## Críticas y nota media
+
+La sección **Críticas** de cada ficha muestra las valoraciones y su nota media. Para publicar, inicia sesión, elige una nota del 1 al 10 y escribe un comentario. Cada cuenta puede publicar una crítica por película.
+
+
+## Administración de usuarios y críticas
+
+Con una cuenta administradora aparecen **Usuarios** y **Críticas** en el menú lateral. En **Usuarios** puedes crear cuentas, editar sus datos y desactivarlas. Una cuenta desactivada conserva sus críticas y pierde el acceso. En **Críticas** puedes consultar el listado y eliminar una crítica tras confirmar la operación. La nota media de la ficha se actualiza al recargar.

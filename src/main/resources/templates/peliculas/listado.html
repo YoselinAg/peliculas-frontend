@@ -7,7 +7,7 @@
             <h1>Películas</h1>
             <p>Explora el catálogo por título, género o actor.</p>
         </div>
-        <a class="button button-accent button-new-actor" th:href="@{/peliculas/nueva}"><span aria-hidden="true">+</span> Nueva película</a>
+        <a class="button button-accent button-new-actor" th:if="${esAdministrador}" th:href="@{/peliculas/nueva}"><span aria-hidden="true">+</span> Nueva película</a>
     </header>
 
     <p class="notice" th:if="${aviso}" role="status" th:text="${aviso}"></p>
@@ -37,7 +37,7 @@
     </div>
 
     <ul class="movie-grid" role="list" th:unless="${peliculas.isEmpty()}">
-        <li class="movie-card" th:each="pelicula : ${peliculas}" th:with="portada=${pelicula.urlPortada()}">
+        <li class="movie-card" th:each="pelicula : ${peliculas}" th:with="portada=${pelicula.urlPortada()}, nota=${notasMedias.get(pelicula.id)}, reparto=${pelicula.nombresReparto()}">
             <div class="movie-poster">
                 <img th:if="${portada}" th:src="${portada}" alt="" loading="lazy" referrerpolicy="no-referrer">
                 <span th:unless="${portada}">Sin portada</span>
@@ -45,9 +45,16 @@
             <div class="movie-info">
                 <h3><a class="movie-title" th:href="@{/peliculas/{id}(id=${pelicula.id})}" th:text="${pelicula.titulo}"></a></h3>
                 <p class="muted" th:text="|${pelicula.anio} · ${pelicula.duracion} min|"></p>
+                <div class="movie-rating" th:if="${nota != null}">
+                    <strong th:text="|${#numbers.formatDecimal(nota.media, 1, 1)}/10|"></strong>
+                    <span class="count" th:text="${nota.numeroCriticas == 1 ? '1 crítica' : nota.numeroCriticas + ' críticas'}"></span>
+                </div>
+                <p class="muted" th:if="${nota == null}" th:text="${notasNoDisponibles == true ? 'Nota no disponible' : 'Sin críticas'}"></p>
                 <p class="movie-director" th:text="${pelicula.director}"></p>
                 <p class="movie-genre" th:text="${pelicula.genero}"></p>
-                <div class="row-actions">
+                <p class="movie-reparto muted" th:unless="${#strings.isEmpty(reparto)}"
+                   th:title="${reparto}"><strong>Reparto </strong><span th:text="${reparto}"></span></p>
+                <div class="row-actions" th:if="${esAdministrador}">
                     <a class="row-action" th:href="@{/peliculas/{id}/editar(id=${pelicula.id})}" th:aria-label="|Editar ${pelicula.titulo}|">
                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4-.8 12-12a1.4 1.4 0 0 0 0-2l-2-2a1.4 1.4 0 0 0-2 0l-12 12L4 20Z"/></svg>
                         Editar
@@ -75,7 +82,7 @@
         <h3 th:text="${filtrado ? 'No hay coincidencias' : 'El catálogo está vacío'}"></h3>
         <p th:if="${filtrado}">Prueba con otro título, género o actor.</p>
         <a class="button button-quiet" th:if="${filtrado}" th:href="@{/peliculas}">Ver todas</a>
-        <a class="button button-primary button-new-actor" th:unless="${filtrado}" th:href="@{/peliculas/nueva}">Nueva película</a>
+        <a class="button button-primary button-new-actor" th:if="${esAdministrador and !filtrado}" th:href="@{/peliculas/nueva}">Nueva película</a>
     </div>
 </section>
 </html>

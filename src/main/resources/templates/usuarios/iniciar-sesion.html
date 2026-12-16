@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('sesion', 'Iniciar sesión', ~{::section})}">
+<section class="container registro">
+    <a class="actor-editor-back" th:href="@{/peliculas}"><span aria-hidden="true">←</span> Volver a películas</a>
+    <div class="actor-editor-card registro-card">
+        <header class="actor-editor-header registro-header">
+            <h1>Iniciar sesión</h1>
+            <p>Entra en tu cuenta de Cineva.</p>
+        </header>
+        <form class="actor-editor-form registro-form" method="post" th:action="@{/iniciar-sesion}">
+            <p class="notice notice-error actor-editor-wide" th:if="${param.error}" role="alert">
+                Comprueba tu nombre de usuario y contraseña.
+            </p>
+            <p class="notice notice-error actor-editor-wide" th:if="${param.servicio}" role="alert">
+                El inicio de sesión no está disponible en este momento. Inténtalo más tarde.
+            </p>
+            <p class="notice notice-error actor-editor-wide" th:if="${param.caducada}" role="alert">
+                Tu acceso caducó. Inicia sesión de nuevo.
+            </p>
+            <p class="notice actor-editor-wide" th:if="${param.salida}" role="status">Has cerrado sesión.</p>
+
+            <div class="field actor-editor-wide">
+                <label for="username">Nombre de usuario</label>
+                <input type="text" id="username" name="username" minlength="3" maxlength="100"
+                       pattern="[A-Za-z0-9_.\-]{3,100}" autocomplete="username"
+                       autocapitalize="none" spellcheck="false" required>
+            </div>
+
+            <div class="field actor-editor-wide">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" maxlength="72"
+                       autocomplete="current-password" required>
+            </div>
+
+            <div class="actions actor-editor-actions actor-editor-wide">
+                <button class="button button-primary" type="submit">Entrar</button>
+            </div>
+            <p class="actor-editor-wide registro-enlace">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a>.</p>
+        </form>
+    </div>
+</section>
+</html>
